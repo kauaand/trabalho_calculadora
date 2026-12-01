@@ -1,36 +1,56 @@
+<!-- O documento é HTML -->
 <!DOCTYPE html>
+<!-- Abre o HTML e informa o idioma da página -->
 <html lang="pt-br">
+<!-- HEAD: informações que NÃO aparecem na tela -->
 <head>
+    <!-- Codificação UTF-8: permite acentos e símbolos como ², ³ e · -->
     <meta charset="UTF-8">
+    <!-- Deixa a página responsiva (se adapta a celular, tablet e PC) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name=" author" content="Kaua Andrade Dantas e Giovanna da Silva Rocha">
+    <!-- Autores do trabalho -->
+    <meta name="author" content="Kaua Andrade Dantas e Giovanna da Silva Rocha">
+    <!-- Título que aparece na aba do navegador -->
     <title>Calculadora</title>
+    <!-- Liga o arquivo CSS que deixa a página bonita (cores, layout) -->
     <link rel="stylesheet" href="css/style.css">
 
 
 </head>
 
+<!-- BODY: tudo o que aparece na tela -->
 <body>
-  <nav class=" navbar">
+  <!-- nav: barra de navegação do topo -->
+  <nav class="navbar">
+      <!-- Caixa que agrupa o título da barra -->
       <div class = "logo">
+        <!-- Título principal da barra -->
         <h1>Calculadora de conversão</h1>
       </div>
+      <!-- Caixa que agrupa os links do menu -->
       <div class = "menu">
+          <!-- Link para a página inicial -->
           <a href="index.html">Home</a>
+          <!-- Link para a página Sobre; o id serve para estilizar esse link -->
           <a id="sobre" href="sobre.html">Sobre</a>
 
       </div>
 
   </nav> 
 
+    <!-- Bloco de texto explicativo (estilizado pela classe "txt") -->
     <div class = "txt">
+    <!-- Parágrafo que explica o objetivo da calculadora -->
     <p> A calculadora converte valores de uma unidade de medida para outra dentro da mesma grandeza, para o usuário não precisar lembrar fatores de conversão nem fazer as contas à mão.</p> 
 
+<!-- <b> deixa o texto em negrito; essa frase introduz a lista abaixo -->
 </p> <b>Ela cobre 12 grandezas, com várias unidades em cada uma:</b></p> 
 
 <!-- lista nao ordenada de grandezas e unidades -->
 <!-- ul criada para listar as grandezas e suas unidades  e li para nao oerder a ordem de cada unidade -->
+<!-- ul = lista não ordenada (com marcadores); cada item é um li -->
 <ul> 
+    <!-- Cada li traz uma grandeza e as unidades que ela aceita -->
     <li>Comprimento: m, km, ft, in, cm, mm, yd, mi.</li>
     <li>Área: m², km², ft², in², cm², mm², dcm², yd².</li>
     <li>Volume: m³, dm³, cm³, mm³, pol³, pé³, yd³, gal, qt.</li>
@@ -41,42 +61,63 @@
     <li>Tempo: h, min, s.</li>
     <li>Ângulos: graus e radianos.</li>
     <li>Aceleração: m/s², pés/s², km/h².</li>
+    <!-- Estas duas são "compostas": combinam duas unidades de grandezas diferentes -->
     <li>Velocidade (composta): combina comprimento e tempo, como km/h para m/s.</li>
     <li>Pressão (composta): combina força e área, como kgf/cm² para N/m².</li>
 </ul>
 
+<!-- Subtítulo da seção de instruções -->
 <h2>Como usar:</h2>
 
+<!-- Passo a passo de uso e utilidade da calculadora -->
 <p> Para usar, o usuário escolhe a grandeza, define a unidade de origem e a de destino, digita o valor e recebe o resultado convertido na hora. Isso serve para estudo e trabalho em engenharia, física e outras áreas técnicas, onde é comum misturar sistemas de unidades (SI e imperial, por exemplo). Em velocidade e pressão, ela permite trocar as duas unidades ao mesmo tempo, como converter km/h para m/s em um único passo.</p> 
 
+<!-- Explica os tratamentos de erro que o programa faz -->
 <p> Ela também evita erros comuns: aceita vírgula ou ponto como separador decimal, avisa quando o valor digitado é inválido e mostra o resultado com arredondamento legível.</p> 
 
+<!-- Fecha a div "txt" aberta lá em cima -->
 </div>
 
 
+<!-- main: conteúdo principal; a classe "janela" estiliza a caixa da calculadora -->
 <main class = "janela">
 
+    <!-- Cabeçalho (título) dentro da janela da calculadora -->
     <header class="titulo">
         Calculadora de Conversão de Unidades
     </header>
 
+    <!-- O JavaScript cria aqui os botões das grandezas (Comprimento, Área...) -->
     <section class="botoes" id="botoes" aria-label="Grandezas"></section>
 
+    <!-- Painel com os campos e o resultado; aria-live="polite" faz leitores de tela avisarem quando o conteúdo muda -->
     <section class="painel" aria-live="polite">
         
+        <!-- Nome da grandeza escolhida (o JS troca o "- - -" pelo nome) -->
         <h2 id="nomeGrandeza">- - -</h2>
+        <!-- Controles escondidos (classe "oculto") até o usuário escolher uma grandeza -->
         <div id="controles" class="oculto">
+            <!-- Linha "De": unidade de origem. O select de2 só aparece nas grandezas compostas -->
             <div class="linha"><span>De</span><select id="de1"></select><select id="de2" class="oculto"></select></div>
+            <!-- Linha "Para": unidade de destino; para2 só aparece nas compostas -->
             <div class="linha"><span>Para</span><select id="para1"></select><select id="para2" class="oculto"></select></div>
+            <!-- Rótulo do campo; o for="numero" liga o texto ao input de mesmo id -->
             <label for="numero">Digite o valor:</label>
+            <!-- Agrupa o campo de digitação e o botão -->
             <div class="entrada">
+                <!-- type="text" (e não "number") para aceitar vírgula; inputmode="decimal" abre teclado numérico no celular; autocomplete="off" desliga sugestões -->
                 <input id="numero" type="text" inputmode="decimal" autocomplete="off">
+                <!-- Botão que dispara o cálculo (o JS o encontra pelo id "calcular") -->
                 <button id="calcular" type="button">Calcular</button>
             </div>
+            <!-- Dica para o usuário sobre o separador decimal -->
             <p class="dica">Pode usar . ou , como separador decimal.</p>
+            <!-- Rótulo do resultado -->
             <label>Resultado:</label>
+            <!-- Aqui o JS escreve o valor convertido; "000000" é só o texto inicial -->
             <div id="resultado">000000</div>
         </div>
+        <!-- Mensagem inicial; o JS também usa este parágrafo para mostrar erros (valor inválido) -->
         <p id="aviso">Escolha uma grandeza ao lado.</p>
     </section>
 
@@ -85,14 +126,20 @@
 
 
 
+<!-- Carrega o JavaScript com a lógica das conversões -->
 <script  src="js/script.js">  </script>>
 
 
+<!-- footer: rodapé da página -->
 <footer class="footer">
 
+  <!-- Título do rodapé -->
   <h1 class = "rod">Calculadora de Conversão de Unidades</h1>
+    <!-- Créditos; style="color: white" é estilo inline (deixa o texto branco) -->
     <p style="color: white;">Desenvolvido por Kaua Andrade Dantas e Giovanna da Silva Rocha</p>
+    <!-- Instituição -->
     <p style="color: white;">Universidade de Brasília - UnB</p> 
+    <!-- Logo da UnB; alt é o texto alternativo (acessibilidade); width limita a 150px -->
     <img src="./img/logo-unb.png" alt="Logo da Universidade de Brasília" width="150">
 
 
@@ -100,8 +147,6 @@
 
 
 
+<!-- Fecha o body e o html -->
 </body>
-</html> 
-
-
-teste de atualizacao 
+</html>
